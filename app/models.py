@@ -207,14 +207,15 @@ class User(UserMixin,db.Model):
     def verify_password(self, password):
         return check_password_hash(self.password_hash, password)
 
-    def gravatar_hash(self):
-        if self.email:
-            return hashlib.sha256(self.email.strip().lower().encode("utf-8")).hexdigest()
+    def gravatar_hash(self, email=None):
+        address = email if email is not None else self.email
+        if address:
+            return hashlib.sha256(address.strip().lower().encode("utf-8")).hexdigest()
 
     @staticmethod
     def on_changed_email(target, value, oldvalue, initiator):
         if self.email is not None:
-            target.avatar_hash = target.gravatar_hash()
+            target.avatar_hash = target.gravatar_hash(value)
 
 class AnonymousUser(AnonymousUserMixin):
     def can(self, permissions):
