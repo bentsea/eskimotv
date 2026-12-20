@@ -92,7 +92,7 @@ class User(UserMixin,db.Model):
     confirmed = db.Column(db.Boolean, default=False)
     member_since=db.Column(db.DateTime(),default=datetime.utcnow)
     last_seen=db.Column(db.DateTime(),default=datetime.utcnow)
-    avatar_hash = db.Column(db.String(32))
+    avatar_hash = db.Column(db.String(64))
     articles = db.relationship('Article',backref='author',lazy="dynamic")
     followed = db.relationship('Follow',
                 foreign_keys=[Follow.follower_id],
