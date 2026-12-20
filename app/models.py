@@ -209,7 +209,7 @@ class User(UserMixin,db.Model):
 
     def gravatar_hash(self):
         if self.email:
-            return hashlib.md5(self.email.lower().strip().encode('utf-8')).hexdigest()
+            return hashlib.sha256(self.email.strip().lower().encode("utf-8")).hexdigest()
 
     @staticmethod
     def on_changed_email(target, value, oldvalue, initiator):
